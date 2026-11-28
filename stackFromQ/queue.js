@@ -1,18 +1,19 @@
+// A plain FIFO queue, used by the "Stack from two Queues" lesson.
 class Queue {
   constructor(data = []) {
     this.data = data;
   }
 
   add(item) {
-    return this.data.unshift(item);
+    return this.data.push(item);
   }
 
   remove() {
-    return this.data.pop();
+    return this.data.shift();
   }
 
   peek() {
-    return this.data[this.data.length - 1];
+    return this.data[0];
   }
 }
 

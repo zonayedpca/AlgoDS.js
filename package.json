@@ -1,26 +1,68 @@
 {
   "name": "algods.js",
-  "version": "1.0.0",
-  "description": "Implemetation of Mostly Used Algorithms and Data Structures using JavaScript",
+  "version": "2.0.0",
+  "description": "Algorithms and data structures for JavaScript: importable pure functions, typed API, and lesson-friendly source folders.",
   "main": "index.js",
+  "types": "index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "require": "./index.js",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "anagram",
+    "arrayChunk",
+    "binarySearchTree",
+    "bubbleSort",
+    "capitalization",
+    "events",
+    "fibonacci",
+    "fizzbuzz",
+    "hashtables",
+    "linkedList",
+    "matrixSpiral",
+    "maxChar",
+    "mergeSort",
+    "palindrome",
+    "pyramid",
+    "qFromStack",
+    "queue",
+    "queueWeave",
+    "reverseNumber",
+    "reverseString",
+    "selectionSort",
+    "stack",
+    "stackFromQ",
+    "steps",
+    "tree",
+    "vowels"
+  ],
   "scripts": {
-    "test": "jest"
+    "test": "jest",
+    "test:library": "node --test tests/library.test.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zonayedpca/Algorithm.js.git"
+    "url": "git+https://github.com/zonayedpca/AlgoDS.js.git"
   },
   "keywords": [
     "javascript-data-structure",
     "javascript-algorithm",
-    "javascript-ds"
+    "javascript-ds",
+    "algorithm-library",
+    "typescript"
   ],
   "author": "Zonayed Ahmed",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/zonayedpca/Algorithm.js/issues"
+    "url": "https://github.com/zonayedpca/AlgoDS.js/issues"
   },
-  "homepage": "https://github.com/zonayedpca/Algorithm.js#readme",
+  "homepage": "https://github.com/zonayedpca/AlgoDS.js#readme",
   "dependencies": {
     "jest": "^23.6.0"
   }

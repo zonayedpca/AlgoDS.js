@@ -1,3 +1,4 @@
+// Stack implemented with two FIFO queues (push is the costly operation).
 const Queue = require('./queue');
 
 class Stack {
@@ -7,8 +8,12 @@ class Stack {
   }
 
   push(item) {
-    this.q1.add(item);
-    return this.q1.data[0];
+    this.q2.add(item);
+    while (this.q1.data.length) {
+      this.q2.add(this.q1.remove());
+    }
+    [this.q1, this.q2] = [this.q2, this.q1];
+    return this.q1.peek();
   }
 
   pop() {
@@ -16,7 +21,7 @@ class Stack {
   }
 
   peek() {
-    return this.data[0];
+    return this.q1.peek();
   }
 }
 
