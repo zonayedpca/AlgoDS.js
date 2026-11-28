@@ -1,6 +1,44 @@
 # JavaScript Algorithm And Data Structure
 This is an attempt to implement all kind of widely used **Algorithms** and **Data Structures** in the programming world using JavaScript. Thus the term *AlgoDS* is used as a name of this repository. Anyone can use it as a reference to implement those problems. If you have any suggestion, then please make an issue or contact me, I will be grateful to you.
 
+# Using AlgoDS as a library (v2)
+
+The repository has two ways to use the code, and they follow different ideas:
+
+| | Lesson folders (unchanged) | Library API (`index.js`) |
+|---|---|---|
+| Purpose | Read one algorithm at a time | Import and compose algorithms in your own project |
+| Output | `console.log` demos | Returned values only — no console output |
+| Inputs | May be mutated by lessons like `arrayChunk1` or `bubbleSort` | Always copied; inputs are never mutated |
+| Errors | Assumed valid input | Every public function validates arguments |
+| Types | JavaScript | JavaScript + `index.d.ts` declarations |
+
+The philosophy of the library API is **pure, importable, typed algorithms**. Nothing is printed, nothing is mutated, and every function is covered by a test. The lesson folders stay exactly as they are, so nothing is taken away from learners.
+
+```js
+const algods = require('algods.js');
+
+algods.strings.reverse('hello');                 // 'olleh'
+algods.strings.anagram('funeral', 'real fun');   // true
+algods.arrays.chunk([1, 2, 3, 4, 5], 2);        // [[1, 2], [3, 4], [5]]
+algods.arrays.bubbleSort([3, 1, 2]);            // [1, 2, 3] (input unchanged)
+algods.math.fibonacci(10);                      // 55
+algods.math.fizzBuzz(15);                       // [1, 2, 'Fizz', ...] (returns, never prints)
+algods.patterns.pyramid(3);                     // ['  *  ', ' *** ', '*****']
+
+const { Stack, Queue, LinkedList, BST, Tree, EventEmitter } = algods.dataStructures;
+```
+
+Full API surface:
+
+- `strings` — reverse, palindrome, anagram, capitalize, vowel counting, character maps, `maxChar`
+- `arrays` — non-mutating `chunk` / `bubbleSort` / `mergeSort` / `selectionSort`, `merge`, `weave`
+- `math` — fibonacci (iterative, recursive, memoized), `reverseNumber`, pure `fizzBuzz`, `memoize`
+- `patterns` — `steps`, `pyramid` (return line arrays instead of printing)
+- `dataStructures` — `Stack`, `Queue`, `LinkedList`, `BST`, `Tree`, `EventEmitter`, `levelWidth`, `validateBST`, `isCircular`, `fromLast`, and the lesson's queue/stack implementations
+
+Run the library suite with `npm run test:library` (Node's built-in test runner — no install needed). The original lesson tests still run with `npm test`.
+
 # The Solutions
 Most of the implementations are done using pure functions so that anyone can use them as well if they want. ```index.js``` files are made for testing purpose. Besides, you will find **README** file in every problem that will illustrate the problem so that you can understand them easily.
 
